@@ -42,7 +42,7 @@ const LOOKS = [
   ["02417-1", 2417, "the fate of destruction"],
   ["02623-0", 2623, "cross pendant"],
   ["02287-1", 2287, "untitled"],
-  ["02689-0", 2689, "END."],
+  ["02313-1", 2313, "untitled"],
 ];
 
 const base = import.meta.env.BASE_URL;
