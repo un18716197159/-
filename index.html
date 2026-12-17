@@ -1,66 +1,51 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>216 — тёмная комната</title>
-<meta name="claude:search" content="A dark art-house web gallery staged as a photographic darkroom. You enter a pitch-black room, switch on a red safelight and walk through five film rolls of collage artworks that develop from negative to print on screen, frame by frame, ending on a final END card; a contact-sheet index lets you jump to any frame. Black, bone white and blood red with grain, like an online exhibition or experimental portfolio.">
-<meta name="description" content="216. Тёмная комната. Архив psychosisclub.">
-<meta name="theme-color" content="#070304">
-<meta property="og:title" content="216 — тёмная комната">
-<meta property="og:description" content="Не включайте свет.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070304'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23a3101c'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>216</title>
+<meta name="claude:search" content="A minimal, mysterious online gallery for an artist's collage works. A black screen counts up as the works load, then each piece opens from a thin slit of light, alone and large on pure black, with only small serif captions in the corners that fade away when you stop moving. An index shows every work in black and white and reveals its title on hover. Quiet luxury, like a fashion house lookbook or a gallery viewing room.">
+<meta name="description" content="216 — psychosisclub.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="216">
+<meta property="og:description" content="psychosisclub">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='15.5' y='6' width='1' height='20' fill='%23e8e2da'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="dark">
+<body>
 
-<div class="grain" aria-hidden="true"></div>
-<div class="lamp" aria-hidden="true"></div>
-<div class="dust" id="dust" aria-hidden="true"></div>
-
-<!-- Вход -->
-<section class="door" id="door" aria-label="Вход">
-  <p class="door-top">psychosisclub</p>
-  <h1 class="door-num">216</h1>
-  <p class="door-line" id="door-line">тёмная комната</p>
-  <button type="button" class="enter" id="enter">войти<span>и включить красный свет</span></button>
-  <p class="door-warn">не включайте свет</p>
+<section class="intro" id="intro" aria-label="216">
+  <p class="intro-mark">216</p>
+  <p class="intro-count" id="count" aria-live="polite">000</p>
+  <button type="button" class="intro-enter" id="enter" hidden>enter</button>
 </section>
 
-<!-- Сцена -->
-<main class="room" id="room" hidden>
-  <header class="hud top">
-    <span class="mark">psychosisclub · 216</span>
-    <nav>
-      <button type="button" id="sheet-btn">опись</button>
-      <a id="tg-link" href="https://t.me/beluuv">канал</a>
-    </nav>
-  </header>
-
+<main class="view" id="view" hidden>
   <div class="stage" id="stage" aria-live="polite"></div>
+  <button type="button" class="half prev" id="prev" aria-label="Previous work"></button>
+  <button type="button" class="half next" id="next" aria-label="Next work"></button>
 
-  <footer class="hud bottom">
+  <header class="ui ui-top">
+    <a class="logo" href="#" id="home">216</a>
+    <button type="button" id="index-btn">index</button>
+  </header>
+  <footer class="ui ui-bottom">
     <span id="where"></span>
-    <span class="title" id="caption"></span>
-    <span id="post"></span>
+    <span id="title"></span>
   </footer>
-
-  <div class="strip" id="strip" aria-hidden="true"><i id="strip-fill"></i></div>
-  <button type="button" class="nav prev" id="prev" aria-label="Предыдущий кадр"></button>
-  <button type="button" class="nav next" id="next" aria-label="Следующий кадр"></button>
-  <p class="hint" id="hint">листай: колесо, стрелки или свайп</p>
+  <div class="line" aria-hidden="true"><i id="line"></i></div>
 </main>
 
-<!-- Опись: контактный лист -->
-<section class="sheet" id="sheet" hidden aria-label="Опись архива">
-  <div class="sheet-head">
-    <div><h2>опись</h2><p>все кадры архива. нажми, чтобы проявить.</p></div>
-    <button type="button" class="close" id="sheet-close" aria-label="Закрыть опись">×</button>
-  </div>
-  <div id="sheet-body"></div>
+<section class="index" id="index" hidden aria-label="Index">
+  <header class="ui ui-top">
+    <span class="logo">216</span>
+    <button type="button" id="index-close">close</button>
+  </header>
+  <p class="index-name" id="index-name" aria-hidden="true"></p>
+  <ol class="grid" id="grid"></ol>
 </section>
 
 <script type="module" src="js/archive.js"></script>
