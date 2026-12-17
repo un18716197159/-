@@ -23,9 +23,8 @@ h1, h2, p { margin: 0; font-weight: 300; }
 :focus-visible { outline: 1px solid var(--stone); outline-offset: 6px; }
 
 /* small labels: the only sans in the house */
-.nav, .loader__sub, .loader__pct, .home__season, .home__facts, .show__exit, .show__brand,
-.show__controls, .archive__head span, .archive__label, .index-row__id, .index-row__post, .viewer__close, .viewer__nav,
-.viewer__meta, .about__kicker, .about__credits, .finale__kicker, .finale__links {
+.nav, .loader__sub, .loader__pct, .home__season, .archive__head span, .archive__label, .index-row__id, .index-row__post, .viewer__close, .viewer__nav,
+.viewer__meta, .about__kicker, .about__credits {
   font-family: var(--sans); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 400;
   font-feature-settings: "tnum";
 }
@@ -50,11 +49,13 @@ h1, h2, p { margin: 0; font-weight: 300; }
 .nav__links button:hover, .nav__links button.active { color: var(--bone); border-color: var(--bone); }
 
 /* ---------- home ---------- */
-.home { position: relative; min-height: 100vh; overflow: hidden; display: grid; grid-template-rows: 1fr auto auto auto; padding: 0 clamp(20px, 3.5vw, 56px) clamp(28px, 5vh, 56px); }
+.home { position: relative; min-height: 100vh; overflow: hidden; display: grid; grid-template-rows: 1fr auto auto; padding: 0 clamp(20px, 3.5vw, 56px) clamp(28px, 5vh, 56px); }
 .home__bg { position: absolute; inset: 0; overflow: hidden; }
-.home__bg video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 2.4s ease 0.4s; }
-.home--in .home__bg video { opacity: 0.9; }
-.home__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,6,6,0.55) 0%, transparent 22%, transparent 50%, rgba(6,6,6,0.75) 80%, var(--black) 100%); }
+.home__bg { background: radial-gradient(ellipse 55% 60% at 50% 42%, #141413 0%, #080808 55%, #050505 100%); }
+.ouroboros { position: absolute; inset: 0 0 18vh; opacity: 0; transition: opacity 3s ease 0.3s; }
+.home--in .ouroboros.on { opacity: 1; }
+.ouroboros canvas { display: block; width: 100% !important; height: 100% !important; }
+.home__bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6,6,6,0.5) 0%, transparent 20%, transparent 58%, rgba(6,6,6,0.7) 84%, var(--black) 100%); }
 @keyframes drift { to { transform: scale(1.02) translate(-2%, 1%); } }
 .home__jp { position: absolute; right: clamp(20px, 3.5vw, 56px); top: 22vh; writing-mode: vertical-rl; font: 300 clamp(20px, 2vw, 30px) var(--jp); letter-spacing: 0.6em; color: var(--stone); }
 .home__season { position: relative; align-self: end; color: var(--stone); margin-bottom: 1vh; text-shadow: 0 1px 14px #000, 0 0 2px #000; }
@@ -67,66 +68,6 @@ h1, h2, p { margin: 0; font-weight: 300; }
 .home__go { display: inline-flex; align-items: center; gap: 18px; padding: 22px 34px; background: var(--bone); color: var(--black); font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; transition: background 0.4s, color 0.4s, gap 0.5s var(--slow); }
 .home__go span { font-size: 18px; letter-spacing: 0; }
 .home__go:hover, .home__go:focus-visible { background: transparent; color: var(--bone); box-shadow: inset 0 0 0 1px var(--bone); gap: 28px; }
-.home__facts { position: relative; display: flex; gap: clamp(24px, 5vw, 72px); margin: 5vh 0 0; padding-top: 18px; border-top: 1px solid var(--ash); color: var(--stone); }
-.home__facts div { display: flex; gap: 12px; }
-.home__facts dd { margin: 0; color: var(--bone); }
-
-/* ---------- the show ---------- */
-.show { position: fixed; inset: 0; background: var(--pit); overflow: hidden; }
-.show__light { position: absolute; left: 50%; top: -5vh; width: 70vw; height: 110vh; transform: translateX(-50%); pointer-events: none;
-  background: linear-gradient(180deg, rgba(232, 229, 221, 0.16), rgba(232, 229, 221, 0.03) 70%, transparent);
-  clip-path: polygon(45% 0, 55% 0, 92% 100%, 8% 100%); filter: blur(26px); animation: flicker 9s infinite; }
-@keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 48% { opacity: 0.82; } 49% { opacity: 1; } 71% { opacity: 0.93; } }
-.show__floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30vh; background: linear-gradient(180deg, #0d0d0c, #000 85%); border-top: 1px solid #1d1c1a; }
-.show__floor::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 30% 60% at 50% 0%, rgba(232, 229, 221, 0.07), transparent 70%); }
-
-.runway { position: absolute; left: 50%; bottom: 30vh; margin: 0; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%;
-  animation: walk 6.5s var(--walk) forwards; will-change: transform, opacity, filter; }
-.runway__look { display: block; max-height: 58vh; max-width: min(46vw, 640px); width: auto; height: auto; box-shadow: 0 40px 80px -30px #000; animation: step 0.62s ease-in-out infinite alternate; }
-.runway__mirror { position: absolute; top: 100%; display: block; max-height: 58vh; max-width: min(46vw, 640px); transform: scaleY(-1); opacity: 0.22; filter: blur(1.5px);
-  -webkit-mask-image: linear-gradient(0deg, transparent 72%, #000); mask-image: linear-gradient(0deg, transparent 72%, #000); margin-top: 2px; }
-@keyframes walk {
-  0%   { transform: translateX(-50%) translateY(-24vh) scale(0.26); opacity: 0; filter: brightness(0.12) grayscale(1) blur(2px); }
-  12%  { opacity: 1; }
-  60%  { transform: translateX(-50%) translateY(0) scale(1); filter: brightness(1) grayscale(0) blur(0); }
-  84%  { transform: translateX(-50%) translateY(0) scale(1.015); opacity: 1; filter: brightness(1) grayscale(0) blur(0); }
-  100% { transform: translateX(-50%) translateY(7vh) scale(1.2); opacity: 0; filter: brightness(0.5) grayscale(0.6) blur(5px); }
-}
-@keyframes step { from { translate: 0 0; } to { translate: 0 -3px; } }
-.show--paused .runway, .show--paused .runway__look { animation-play-state: paused; }
-
-.show__exit { position: absolute; top: 28px; right: clamp(20px, 3.5vw, 56px); z-index: 5; color: var(--stone); transition: color 0.3s; }
-.show__exit:hover { color: var(--bone); }
-.show__brand { position: absolute; top: 28px; left: clamp(20px, 3.5vw, 56px); z-index: 5; letter-spacing: 0.4em; }
-.show__brand span { color: var(--stone); margin-left: 1.2em; }
-.show__caption { position: absolute; left: clamp(20px, 3.5vw, 56px); bottom: clamp(70px, 11vh, 120px); z-index: 5; animation: caption 6.5s var(--walk) forwards; }
-.show__look { font: 300 clamp(44px, 7vw, 120px) / 0.9 var(--serif); letter-spacing: 0.01em; }
-.show__title { margin-top: 10px; font-size: clamp(17px, 1.4vw, 21px); font-style: italic; color: #cfcbc2; }
-.show__title a { border-bottom: 1px solid transparent; transition: border-color 0.3s; }
-.show__title a:hover { border-color: var(--stone); }
-@keyframes caption { 0%, 30% { opacity: 0; transform: translateY(10px); } 50%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-.show--paused .show__caption { animation-play-state: paused; }
-.show__controls { position: absolute; right: clamp(20px, 3.5vw, 56px); bottom: clamp(70px, 11vh, 120px); z-index: 5; display: flex; gap: 26px; align-items: center; color: var(--stone); }
-.show__controls button { padding: 8px 0; transition: color 0.3s; }
-.show__controls button:hover { color: var(--bone); }
-.show__controls span { color: var(--bone); min-width: 5.5em; text-align: right; }
-.show__ticks { position: absolute; left: clamp(20px, 3.5vw, 56px); right: clamp(20px, 3.5vw, 56px); bottom: 34px; z-index: 5; list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
-.show__ticks li { flex: 1; height: 1px; background: var(--ash); transition: background 0.6s; }
-.show__ticks li.done { background: var(--stone); }
-.show__ticks li.now { background: var(--bone); height: 2px; }
-
-/* finale: every look walks past together */
-.show--finale { display: grid; align-content: center; gap: 6vh; }
-.finale__line { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
-.finale__track { display: flex; gap: 22px; width: max-content; animation: parade 70s linear infinite; }
-.finale__track img { height: 30vh; width: auto; filter: grayscale(1) contrast(1.15); opacity: 0.85; }
-@keyframes parade { to { transform: translateX(-50%); } }
-.finale__text { text-align: center; display: grid; justify-items: center; gap: 18px; padding: 0 20px; }
-.finale__kicker { color: var(--stone); }
-.finale__text h2 { font: italic 300 clamp(30px, 4.4vw, 64px) / 1.05 var(--serif); }
-.finale__links { display: flex; gap: 34px; flex-wrap: wrap; justify-content: center; margin-top: 10px; color: var(--stone); }
-.finale__links a, .finale__links button { padding: 8px 0; border-bottom: 1px solid var(--ash); transition: color 0.3s, border-color 0.3s; }
-.finale__links a:hover, .finale__links button:hover { color: var(--bone); border-color: var(--bone); }
 
 /* ---------- archive ---------- */
 .archive { padding: 130px clamp(20px, 3.5vw, 56px) 100px; }
@@ -189,13 +130,6 @@ h1, h2, p { margin: 0; font-weight: 300; }
   .home__jp { top: 16vh; }
   .home__title { font-size: 16.5vw; line-height: 0.9; }
   .home__go { width: 100%; justify-content: space-between; }
-  .home__facts { gap: 20px; flex-wrap: wrap; }
-  .runway { bottom: 36vh; }
-  .runway__look { max-width: 80vw; max-height: 46vh; }
-  .runway__mirror { display: none; }
-  .show__caption { bottom: 96px; }
-  .show__controls { left: 20px; right: 20px; bottom: 56px; justify-content: space-between; gap: 0; }
-  .show__ticks { bottom: 30px; }
   .archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .archive__item--l { grid-column: span 2; }
   .archive__item--m, .archive__item--s { grid-column: span 1; margin-top: 0; }
@@ -206,7 +140,5 @@ h1, h2, p { margin: 0; font-weight: 300; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition: none !important; }
-  .runway { animation: none; transform: translateX(-50%); }
-  .show__caption { animation: none; }
   .home__title { clip-path: none; transform: none; }
 }

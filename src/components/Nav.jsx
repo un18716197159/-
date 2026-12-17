@@ -1,5 +1,4 @@
 const LINKS = [
-  { id: "show", label: "show" },
   { id: "archive", label: "archive" },
   { id: "index", label: "index" },
   { id: "about", label: "about" },

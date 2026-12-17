@@ -3,7 +3,6 @@ import Loader from "./components/Loader";
 import Grain from "./components/Grain";
 import Nav from "./components/Nav";
 import Home from "./components/Home";
-import Show from "./components/Show";
 import Archive from "./components/Archive";
 import Index from "./components/Index";
 import About from "./components/About";
@@ -31,7 +30,7 @@ export default function App() {
   const go = (v) => { window.location.hash = `/${v}`; };
   const open = (workId) => { window.location.hash = `/view/${workId}`; };
 
-  const full = view === "view" || view === "show";
+  const full = view === "view";
 
   return (
     <div className={`app app--${view}`}>
@@ -40,8 +39,7 @@ export default function App() {
 
       {!full && <Nav view={view} onNavigate={go} />}
 
-      {view === "home" && <Home onNavigate={go} ready={loaded} />}
-      {view === "show" && <Show start={id} onExit={() => go("home")} onNavigate={go} />}
+      {(view === "home" || !["archive", "index", "about", "view"].includes(view)) && <Home onNavigate={go} ready={loaded} />}
       {view === "archive" && <Archive onOpen={open} />}
       {view === "index" && <Index onOpen={open} />}
       {view === "about" && <About onNavigate={go} />}

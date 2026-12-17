@@ -29,7 +29,7 @@ export default function Loader({ onDone }) {
   return (
     <div className={`loader${hidden ? " hidden" : ""}`} aria-live="polite">
       <p className="loader__name">TAISKI.DES</p>
-      <p className="loader__sub">collection 216 · the show will begin</p>
+      <p className="loader__sub">collection 216</p>
       <div className="loader__bar"><span style={{ transform: `scaleX(${pct / 100})` }} /></div>
       <p className="loader__pct">{String(pct).padStart(3, "0")}</p>
     </div>
