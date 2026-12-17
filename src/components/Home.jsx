@@ -7,13 +7,12 @@ const runtime = () => {
 };
 
 export default function Home({ onNavigate, ready }) {
-  const hero = works.find((w) => w.title === "216") || works[0];
+  const base = import.meta.env.BASE_URL;
   return (
     <main className={`home${ready ? " home--in" : ""}`}>
       <div className="home__bg" aria-hidden="true">
-        <img src={hero.image} alt="" />
+        <video src={`${base}hero.mp4`} poster={`${base}hero.jpg`} autoPlay muted loop playsInline preload="auto" />
       </div>
-      <div className="home__beam" aria-hidden="true" />
       <p className="home__jp" aria-hidden="true">二百十六</p>
 
       <p className="home__season">collection 216</p>
@@ -21,13 +20,12 @@ export default function Home({ onNavigate, ready }) {
 
       <div className="home__row">
         <p className="home__text">
-          Thirty-five looks from the archive of psychosisclub. They walk out one at a
-          time, in the order they were made, and then they are gone.
+          Thirty-five looks from the archive of psychosisclub, kept as they were found:
+          untitled, out of sequence, in the dark.
         </p>
-        <div className="home__cta">
-          <button className="home__enter" onClick={() => onNavigate("show")}>enter the show</button>
-          <button className="home__alt" onClick={() => onNavigate("archive")}>archive</button>
-        </div>
+        <button className="home__go" onClick={() => onNavigate("archive")}>
+          go to archive <span aria-hidden="true">→</span>
+        </button>
       </div>
 
       <dl className="home__facts">

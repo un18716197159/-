@@ -14,7 +14,9 @@ export default function About({ onNavigate }) {
         <div><dt>sound</dt><dd><a href={SOUND}>taiski.des</a></dd></div>
         <div><dt>looks</dt><dd>{works.length}</dd></div>
       </dl>
-      <button className="about__enter" onClick={() => onNavigate("show")}>enter the show</button>
+      <button className="home__go about__go" onClick={() => onNavigate("archive")}>
+        go to archive <span aria-hidden="true">→</span>
+      </button>
     </main>
   );
 }

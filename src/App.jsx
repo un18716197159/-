@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Loader from "./components/Loader";
 import Grain from "./components/Grain";
-import Cursor from "./components/Cursor";
 import Nav from "./components/Nav";
 import Home from "./components/Home";
 import Show from "./components/Show";
@@ -38,7 +37,6 @@ export default function App() {
     <div className={`app app--${view}`}>
       {!loaded && <Loader onDone={() => setLoaded(true)} />}
       <Grain />
-      <Cursor />
 
       {!full && <Nav view={view} onNavigate={go} />}
 
