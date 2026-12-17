@@ -1,53 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>216</title>
-<meta name="claude:search" content="A minimal, mysterious online gallery for an artist's collage works. A black screen counts up as the works load, then each piece opens from a thin slit of light, alone and large on pure black, with only small serif captions in the corners that fade away when you stop moving. An index shows every work in black and white and reveals its title on hover. Quiet luxury, like a fashion house lookbook or a gallery viewing room.">
-<meta name="description" content="216 — psychosisclub.">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="216">
-<meta property="og:description" content="psychosisclub">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='15.5' y='6' width='1' height='20' fill='%23e8e2da'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-<section class="intro" id="intro" aria-label="216">
-  <p class="intro-mark">216</p>
-  <p class="intro-count" id="count" aria-live="polite">000</p>
-  <button type="button" class="intro-enter" id="enter" hidden>enter</button>
-</section>
-
-<main class="view" id="view" hidden>
-  <div class="stage" id="stage" aria-live="polite"></div>
-  <button type="button" class="half prev" id="prev" aria-label="Previous work"></button>
-  <button type="button" class="half next" id="next" aria-label="Next work"></button>
-
-  <header class="ui ui-top">
-    <a class="logo" href="#" id="home">216</a>
-    <button type="button" id="index-btn">index</button>
-  </header>
-  <footer class="ui ui-bottom">
-    <span id="where"></span>
-    <span id="title"></span>
-  </footer>
-  <div class="line" aria-hidden="true"><i id="line"></i></div>
-</main>
-
-<section class="index" id="index" hidden aria-label="Index">
-  <header class="ui ui-top">
-    <span class="logo">216</span>
-    <button type="button" id="index-close">close</button>
-  </header>
-  <p class="index-name" id="index-name" aria-hidden="true"></p>
-  <ol class="grid" id="grid"></ol>
-</section>
-
-<script type="module" src="js/archive.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TAISKI.DES — 216</title>
+    <meta name="claude:search" content="A dark fashion-show style gallery for an artist's collage works. After a loading screen, thirty-five looks walk out one by one on a black runway under a single beam of light, reflected on a glossy floor, with large look numbers; there is also an irregular archive wall, an index with hover previews and show notes. Monochrome, concrete grey and bone, thin serif type, like a Rick Owens or Yohji Yamamoto runway show.">
+    <meta name="description" content="TAISKI.DES — collection 216. Thirty-five looks from psychosisclub." />
+    <meta name="theme-color" content="#060606" />
+    <meta property="og:title" content="TAISKI.DES — 216" />
+    <meta property="og:description" content="The show will begin." />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300&text=%E4%BA%8C%E7%99%BE%E5%8D%81%E5%85%AD&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
