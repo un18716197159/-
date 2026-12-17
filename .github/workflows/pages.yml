@@ -32,5 +32,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      # If Pages is still set to deploy from a branch, GitHub also publishes the raw
+      # source on every push. Waiting here lets this built site go out last.
+      - if: github.event_name == 'push'
+        run: sleep 90
       - id: deployment
         uses: actions/deploy-pages@v4
